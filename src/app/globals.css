@@ -724,9 +724,9 @@ blockquote {
 .home-hero-v1 {
   position: relative;
   min-height: 100dvh;
-  height: 100dvh;
+  height: auto;
   margin-top: 0;
-  overflow: hidden;
+  overflow: clip;
   isolation: isolate;
   background:
     radial-gradient(
@@ -773,10 +773,10 @@ blockquote {
   z-index: 1;
   min-height: 100dvh;
   display: grid;
-  align-content: center;
-  gap: clamp(16px, 3vh, 30px);
+  align-content: start;
+  gap: clamp(14px, 2.2vh, 24px);
   padding-top: clamp(88px, 10vh, 120px);
-  padding-bottom: clamp(24px, 4vh, 40px);
+  padding-bottom: clamp(40px, 6vh, 64px);
 }
 
 .home-hero-v1__meta-row {
@@ -840,6 +840,8 @@ blockquote {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-self: start;
+  width: fit-content;
   gap: 10px;
   padding-top: 4px;
   opacity: 0;
@@ -858,15 +860,9 @@ blockquote {
 }
 
 @supports selector(body:has(*)) {
-  html:has(.home-hero-v1),
-  body:has(.home-hero-v1) {
-    overflow: hidden;
-  }
-
   .site-main:has(.home-hero-v1) {
     min-height: 100dvh;
     padding-top: 0;
-    overflow: hidden;
   }
 
   .site-main:has(.home-hero-v1) > .home-hero-v1 {
@@ -2233,7 +2229,7 @@ blockquote {
   }
 
   .home-hero-v1__inner {
-    padding-top: 150px;
+    padding-top: 136px;
     padding-bottom: 44px;
   }
 
@@ -2323,6 +2319,11 @@ blockquote {
     padding-bottom: 24px;
   }
 
+  .home-hero-v1__meta-row,
+  .home-hero-v1__copy {
+    justify-items: center;
+  }
+
   .home-hero-v1__name {
     max-width: 5.6ch;
     font-size: clamp(3.4rem, 14vw, 5.2rem);
@@ -2337,10 +2338,15 @@ blockquote {
     max-width: 38ch;
     font-size: 0.96rem;
     line-height: 1.62;
+    text-align: center;
   }
 
   .home-hero-v1__image {
     object-position: 58% 24%;
+  }
+
+  .home-hero-v1__links {
+    justify-self: center;
   }
 
   .scene-hero {
@@ -2370,7 +2376,7 @@ blockquote {
   .home-hero-v1__inner {
     gap: 14px;
     padding-top: 82px;
-    padding-bottom: 18px;
+    padding-bottom: 28px;
   }
 
   .home-hero-v1__copy {
@@ -2434,5 +2440,23 @@ blockquote {
 
   .course-marquee__item[aria-hidden="true"] {
     display: none;
+  }
+
+  .home-hero-v1__image,
+  .home-hero-v1__veil,
+  .home-hero-v1__meta-row,
+  .home-hero-v1__name,
+  .home-hero-v1__statement,
+  .home-hero-v1__body,
+  .home-hero-v1__links {
+    animation: none !important;
+  }
+
+  .home-hero-v1__meta-row,
+  .home-hero-v1__name,
+  .home-hero-v1__statement,
+  .home-hero-v1__body,
+  .home-hero-v1__links {
+    opacity: 1 !important;
   }
 }

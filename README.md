@@ -42,8 +42,10 @@ The site is set up for GitHub Pages with GitHub Actions.
 
 1. Push the repo to GitHub.
 2. In GitHub, open `Settings -> Pages`.
-3. Set the source to `GitHub Actions`.
+3. Set the source to `GitHub Actions` and save once before the first deploy.
 4. Push to your main branch.
+
+If that setting has not been enabled yet, the `actions/configure-pages` step will fail with a `Get Pages site failed` 404.
 
 ## Notes
 

@@ -18,18 +18,18 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment: github-pages
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
-      - name: Configure Pages
+      - name: Setup Pages
+        id: setup_pages
         uses: actions/configure-pages@v5
 
       - name: Install dependencies
@@ -37,13 +37,14 @@ jobs:
 
       - name: Build static export
         env:
+          PAGES_BASE_PATH: ${{ steps.setup_pages.outputs.base_path }}
           GITHUB_ACTIONS: "true"
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
         run: npm run build
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: ./out
 
