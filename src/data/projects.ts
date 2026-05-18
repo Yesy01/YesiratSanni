@@ -301,6 +301,39 @@ export const projects: ProjectSummary[] = [
     proofs: [repoProof("Admin-Dashboard")],
   },
   {
+    slug: "pixels-that-think",
+    title: "Pixels That Think",
+    category: "Web Apps / Frontend",
+    label: "Education / Simulation / Workshop",
+    repoName: "pixels-that-think",
+    problem:
+      "Workshop website and interactive cellular-automata materials built to teach computational thinking through Wolfram rules and Conway's Game of Life.",
+    status: "shipped",
+    featured: false,
+    stack: ["JavaScript", "p5.js", "HTML", "CSS"],
+    excerpt:
+      "A teaching-focused workshop site that made emergence, pattern exploration, and first-time coding feel approachable for high school students.",
+    outcome:
+      "Turned a computational-thinking workshop into a live teaching artifact used across four weeks for 160 students, with an interactive site and guided simulation flow.",
+    proofs: [
+      {
+        kind: "metric",
+        label: "Workshop impact",
+        value: "160 students / 4 weeks",
+      },
+      {
+        kind: "demo",
+        label: "Workshop site",
+        href: "https://ist.makerspace.tools/",
+      },
+      {
+        kind: "case study",
+        label: "Workshop write-up",
+        href: "https://deeprajpandey.com/projects/cellular-automata-workshop.html",
+      },
+    ],
+  },
+  {
     slug: "coding-skill",
     title: "Coding Skill",
     category: "Practice / Experiments / Foundations",
