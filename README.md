@@ -1,54 +1,47 @@
 # Yesirat Sanni
 
-Personal site and portfolio built with Next.js.
-
-## Built with
-
-- Next.js 14 App Router
-- React
-- Static export for GitHub Pages
-- Local fonts
-- Lightweight canvas art on selected pages
-- Plain CSS
-
-## Pages
-
-- `/`
-- `/about`
-- `/projects`
-- `/now`
-- `/expressions`
-- `/blog`
-- `/podcast`
+Personal portfolio for projects, writing, and current work. It uses Next.js 16 App Router, React 19, strict TypeScript, plain CSS, local fonts, and small Canvas 2D components. Next.js generates static files in `out/` for GitHub Pages. Browser JavaScript handles navigation, filters, and artwork.
 
 ## Local development
 
+Use the Node.js 24 LTS version pinned in [.nvmrc](.nvmrc) and its bundled npm 11.21.3. The commands below use `nvm`. Python 3 is needed for `npm run preview`. Browser tests use Playwright-managed browsers.
+
 ```bash
-npm install
+nvm install
+nvm use
+npm ci
 npm run dev
 ```
 
-## Production build
+## Build and validate
 
 ```bash
+npm run lint
+npm run typecheck
+npm run test:unit
 npm run build
+npm run test:artifact
+npm run preview -- --bind 127.0.0.1
 ```
 
-This exports the site as static files.
+Open `http://localhost:4173/` for a root-hosted preview. Stop the preview before running browser tests on the same port.
 
-## Deployment
+```bash
+npm exec -- playwright install chromium firefox webkit
+npm run test:e2e
+```
 
-The site is set up for GitHub Pages with GitHub Actions.
+Use the same mount settings for a build and its checks. See [Testing](docs/testing.md) for the root/subpath commands and Firefox troubleshooting.
 
-1. Push the repo to GitHub.
-2. In GitHub, open `Settings -> Pages`.
-3. Set the source to `GitHub Actions` and save once before the first deploy.
-4. Push to your main branch.
+## Deployment and documentation
 
-If that setting has not been enabled yet, the `actions/configure-pages` step will fail with a `Get Pages site failed` 404.
+GitHub Pages uses Actions. The release workflow validates both mounts and deploys the matching artifact. See [Deployment and recovery](docs/deployment.md) for the workflow, activation steps, and rollback checks.
 
-## Notes
+| Guide | What it covers |
+|---|---|
+| [Contributing](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) | Working on the repository safely |
+| [Architecture](docs/architecture.md) and [Decisions](docs/decisions.md) | System structure, trade-offs, and when to reconsider them |
+| [Content](docs/content.md) | Projects, blog articles, artwork, assets, and metadata |
+| [Roadmap](docs/roadmap.md) | Completed foundations and remaining launch work |
 
-- `next.config.mjs` handles static export and GitHub Pages base path logic.
-- `site.config.mjs` sets the site URL and deployment path.
-- The workflow lives in `.github/workflows/deploy-pages.yml`.
+The repository uses the [MIT License](LICENSE). Check the terms of third-party assets before redistributing them.

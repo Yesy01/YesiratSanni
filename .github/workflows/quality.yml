@@ -1,0 +1,76 @@
+name: Static site quality
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_call:
+    inputs:
+      package-pages:
+        type: boolean
+        default: false
+      pages-base-path:
+        type: string
+        default: ''
+      pages-base-url:
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate (${{ matrix.mount }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mount: [root, subpath]
+    env:
+      PAGES_BASE_PATH: ${{ matrix.mount == 'subpath' && format('/{0}', github.event.repository.name) || '' }}
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Setup Node
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --strict-peer-deps --no-audit
+      - name: Lint
+        run: npm run lint
+      - name: Type-check
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm run test:unit
+      - name: Dependency audit
+        run: npm audit --audit-level=high
+      - name: Select the site URL for this mount
+        env:
+          PACKAGE_PAGES: ${{ inputs.package-pages }}
+          RELEASE_BASE_PATH: ${{ inputs.pages-base-path }}
+          RELEASE_BASE_URL: ${{ inputs.pages-base-url }}
+        run: |
+          if [[ "$PACKAGE_PAGES" == true && "$PAGES_BASE_PATH" == "$RELEASE_BASE_PATH" ]]; then
+            printf 'NEXT_PUBLIC_SITE_URL=%s\n' "$RELEASE_BASE_URL" >> "$GITHUB_ENV"
+          elif [[ -z "$PAGES_BASE_PATH" ]]; then
+            printf 'NEXT_PUBLIC_SITE_URL=https://%s.github.io\n' "${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
+          fi
+      - name: Build static export
+        run: npm run build
+      - name: Validate exported routes and assets
+        run: npm run test:artifact
+      - name: Install browsers
+        run: npm exec -- playwright install --with-deps chromium firefox webkit
+      - name: Browser and accessibility tests
+        run: npm run test:e2e
+      - name: Package the validated Pages export
+        if: ${{ inputs.package-pages && env.PAGES_BASE_PATH == inputs.pages-base-path }}
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: out

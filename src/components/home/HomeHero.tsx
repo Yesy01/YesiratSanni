@@ -1,43 +1,55 @@
 import Image from "next/image";
 import Link from "next/link";
-import heroPortrait from "../../../images/hero-portrait.webp";
+import { identity } from "@/data/identity";
+import { basePath } from "../../../site.config.mjs";
+
+const portraitPath = `${basePath}/images/home/portrait`;
+const portraitCandidates = (crop: "mobile" | "square", widths: number[]) =>
+  widths.map((width) => `${portraitPath}-${crop}-${width}.webp ${width}w`).join(", ");
 
 export function HomeHero() {
+  const { first, middle, last } = identity.name;
+
   return (
-    <section className="home-hero-v1">
-      <Image
-        src={heroPortrait}
-        alt=""
-        priority
-        fill
-        sizes="100vw"
-        className="home-hero-v1__image"
-      />
-      <div className="home-hero-v1__veil" aria-hidden="true" />
-
-      <div className="section-shell home-hero-v1__inner">
-        <div className="home-hero-v1__meta-row">
-          <p className="home-hero-v1__eyebrow">BUILDING WITH INTENT</p>
-        </div>
-
-        <div className="home-hero-v1__copy">
-          <h1 className="home-hero-v1__name">Yesirat Adesola Sanni</h1>
-          <p className="home-hero-v1__statement">
-            I build practical systems, learn fast, and document my work with precision.
-          </p>
-          <p className="home-hero-v1__body">
-            My interests span software engineering, applied cryptography, research, and
-            psychology. I care about solving hard problems well. I am committed to
-            mastering the language of mathematics. I care about service, leadership, and
-            doing the work with clarity.
-          </p>
-          <nav className="home-hero-v1__links" aria-label="Homepage links">
-            <Link href="/about">About</Link>
-            <span aria-hidden="true">/</span>
-            <Link href="/projects">Projects</Link>
-          </nav>
+    <section className="editorial-shell signature-hero" aria-label="Introduction">
+      <h1 className="signature-name">
+        <span>{first}</span>{" "}
+        <span className="signature-name__middle editorial-yoruba" lang="yo">{middle}</span>{" "}
+        <span className="signature-name__last">{last}</span>
+      </h1>
+      <div className="signature-intro">
+        <h2>Systems, people and possibilities.</h2>
+        <p>I&apos;m pursuing {identity.academicProgramme}. I&apos;m interested in how systems work, how people think, how trust is established and how ideas become useful things.</p>
+        <div className="signature-links">
+          <a href="#selected-work">Selected work <span aria-hidden="true">↓</span></a>
+          <Link href="/about/">About</Link>
         </div>
       </div>
+      <picture className="signature-portrait">
+        <source
+          media="(max-width: 620px)"
+          srcSet={portraitCandidates("mobile", [256, 480, 720])}
+          sizes="(max-width: 405px) 61vw, 244px"
+          width="480"
+          height="360"
+        />
+        <source
+          srcSet={portraitCandidates("square", [360, 560, 960])}
+          sizes="(max-width: 1424px) 34vw, 480px"
+          width="560"
+          height="560"
+        />
+        <Image
+          src={`${portraitPath}-square-560.webp`}
+          alt={`Portrait of ${identity.compactName}`}
+          width={560}
+          height={560}
+          unoptimized
+          loading="eager"
+          fetchPriority="high"
+        />
+      </picture>
+      <p className="signature-philosophy">{identity.philosophy}</p>
     </section>
   );
 }

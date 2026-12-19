@@ -9,9 +9,6 @@ const nextConfig = {
   },
   basePath,
   assetPrefix: basePath || undefined,
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
 };
 
 export default nextConfig;
