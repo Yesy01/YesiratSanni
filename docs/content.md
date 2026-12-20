@@ -8,7 +8,7 @@ The [identity record](../src/data/identity.ts) owns the public names, nickname, 
 
 The existing [project data](../src/data/projects.ts) remains authoritative for project titles, statuses, descriptions and proofs. [work.ts](../src/data/work.ts) maps the records into four editorial categories, provides contributor context and groups non-software experience. Work previews, optional case-study sections and evidence links render on the server. Stable slugs identify entries on `/projects/`. Five software projects are featured. Two additional projects appear in the native disclosure, and the internship is described separately. Historical and owner-review records are held outside the application repository.
 
-- Keep lifecycle status and contribution context separate. A shipped course project describes completed work. It does not imply a live service.
+- Keep lifecycle status and contribution context separate. Use “Completed coursework” for academic projects, and reserve “Shipped” for a verified public release.
 - Keep unavailable proof destinations in the data for future review and exclude them from active links. Verify a destination before calling a demo live. Add actual contribution details only where supported.
 - Keep unpublished record contents outside the source and assets for an export. The Work adapter filters to public records, but a visibility flag is no substitute for keeping private input outside Git and the build.
 - Use approved original project screenshots when available. The current Work page uses editorial text and links for proof.
@@ -31,9 +31,9 @@ Add an App Router page under [`src/app`](../src/app) only when the new public ro
 
 The [design system](design-system.md) records the shared identity and transitional navigation destinations.
 
-Use a page’s `metadata` export for its title and description. Common defaults, the favicon, and social images are in the [root layout](../src/app/layout.tsx). Blog article metadata comes from its record. Coordinate public URL changes with [deployment](deployment.md). The site still uses shared Open Graph defaults and lacks per-page canonical tags.
+Use a page’s `metadata` export for its title and description. Common defaults, the favicon, and social images are in the [root layout](../src/app/layout.tsx). Blog article metadata comes from its record. Coordinate public URL changes with [deployment](deployment.md). The shared metadata helper supplies route-specific canonical URLs, Open Graph and Twitter titles and descriptions. The social image is shared. Configure the base URL and mount before release.
 
 - **Life.** Add vetted entries in [life.ts](../src/data/life.ts). Only approved photograph derivatives should enter the app or export. Categories appear when they have a published entry.
 - **Now.** Set the reviewed-on date in [now.ts](../src/data/now.ts) when the page is reviewed. The current thesis and latest published writing use the shared records. Review the services copy and prefilled contact link in the [Now page](../src/app/now/page.tsx).
 
-- **Playground.** Use the provider’s embed URL for individual sketches and keep a direct source link beside each opt-in control. Verify creator attribution, the exact licence and permission for the intended use before publication. Licence and attribution may differ between sketches in a collection.
+- **Playground.** Use direct OpenProcessing artwork and collection links and display the creator and licence beside each artwork. Verify creator attribution, the exact licence and permission for the intended use before publication. Licence and attribution may differ between sketches in a collection.

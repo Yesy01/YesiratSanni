@@ -1,10 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/data/metadata";
 import { InteriorHeading, InteriorPage } from "@/components/editorial/InteriorPage";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/podcast/",
   title: "Podcast",
-  robots: { index: false, follow: true },
-};
+  description: "Podcast updates from Yesirat Sanni.",
+  noIndex: true,
+});
 
 export default function PodcastPage() {
   return (

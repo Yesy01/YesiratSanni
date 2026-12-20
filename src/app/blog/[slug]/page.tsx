@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/data/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InteriorHeading, InteriorPage } from "@/components/editorial/InteriorPage";
@@ -10,11 +10,16 @@ export function generateStaticParams() {
   return getPublishedPosts().map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
   const post = getBlogPostBySlug(slug);
 
-  return post ? { title: post.title, description: post.excerpt } : {};
+  return post ? pageMetadata({
+    path: `/blog/${post.slug}/`,
+    title: post.title,
+    description: post.excerpt,
+    article: post,
+  }) : {};
 }
 
 export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {

@@ -1,7 +1,9 @@
+export const contactEmail = "theyesiratsanni@gmail.com";
+
 export const socialChannels = [
   {
     label: "Email",
-    href: "mailto:bolashile1613@gmail.com",
+    href: `mailto:${contactEmail}`,
   },
   {
     label: "GitHub",

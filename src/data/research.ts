@@ -4,6 +4,7 @@ export type ResearchRecord = {
   title: string;
   question?: string;
   summary?: string;
+  preview?: string;
   status: "exploring" | "in-progress" | "completed";
   area?: string;
   dates?: string;
@@ -22,6 +23,7 @@ const researchRecords: readonly ResearchRecord[] = [
     title: "Privacy-preserving access through anonymous credentials",
     question: "How can individuals reliably access online services without compromising their privacy?",
     summary: "My thesis explores the use of anonymous credentials to enable privacy-preserving access to online services, investigating the relationship between identity, authentication, security and trust.",
+    preview: "My thesis explores how anonymous credentials can help people access online services while protecting their privacy.",
     status: "in-progress",
     area: "Undergraduate thesis",
     visibility: "public",

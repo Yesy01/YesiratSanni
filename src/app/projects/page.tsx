@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/data/metadata";
 import { ExpandableSection } from "@/components/editorial/ExpandableSection";
 import { InteriorHeading, InteriorPage } from "@/components/editorial/InteriorPage";
 import { WorkPreview } from "@/components/projects/WorkPreview";
 import { workSections } from "@/data/work";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/projects/",
   title: "Work",
   description: "Selected software, business, teaching and community work by Yesirat Sanni.",
-};
+});
 
 export default function ProjectsPage() {
   return (

@@ -15,14 +15,14 @@ flowchart LR
 
 [`src/app`](../src/app) contains ten static page entry points and a dynamic blog entry point. [`generateStaticParams`](../src/app/blog/%5Bslug%5D/page.tsx) enumerates published slugs at build time. The [route contract](../scripts/route-contract.mjs) lists the static paths and derives the article paths from the same content records. The [Next.js config](../next.config.mjs) enables `output: "export"` and trailing slashes. The build also emits framework not-found files, separate from content routes.
 
-The [root layout](../src/app/layout.tsx) supplies page defaults, fonts, the skip link, shared header and footer, and the main landmark. Pages render as Server Components at build time. The header uses the current browser path for active-page semantics. The footer, About and Work render on the server. Work uses native disclosures for its catalogue and case studies, with a small client enhancement to close lengthy sections from the bottom. Research, Writing, articles and homepage previews render from published records at build time. Playground hydrates only the simulation controls and boards. Now and Life render at build time. Expressions retains a static compatibility page and Podcast remains an unlisted static page.
+The [root layout](../src/app/layout.tsx) supplies page defaults, fonts, the skip link, shared header and footer, and the main landmark. Pages render as Server Components at build time. The header uses the current browser path for active-page semantics. The footer, About and Work render on the server. Work uses native disclosures for its catalogue and case studies, with a small client enhancement to close lengthy sections from the bottom. Research, Writing, articles and homepage previews render from published records at build time. Playground renders as a static collection with direct links to the sketches. Now and Life render at build time. Expressions retains a static compatibility page and Podcast remains an unlisted static page.
 
 ## Content, styles, and assets
 
 - Typed content lives in [`src/data`](../src/data), with page-specific copy kept near its page. Feature UI lives in [`src/components`](../src/components). Editing content requires a rebuild. See [Content maintenance](content.md).
 - [`globals.css`](../src/app/globals.css) holds theme tokens, shared selectors, responsive layouts, focus states, and reduced-motion rules. Components use named CSS classes.
 - The layout self-hosts the editorial fonts and IBM Plex Mono with `next/font/local`. Approved derivatives, the favicon and the default social image live in [`public`](../public). Home, About and Life provide mount-aware responsive WebP sources.
-- Playground pairs pure [automata rules](../src/components/playground/automata.ts) with local client state. The DOM renders each board, and explicit steps advance a generation.
+- Playground renders artwork descriptions, creator credits, licences and source links at build time. Sketches run on OpenProcessing.
 
 ## Build, hosting, and verification
 

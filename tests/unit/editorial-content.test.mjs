@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getPublishedLifeEntries } from "../../src/data/life.ts";
-import { makeBoard, stepElementary, stepLife } from "../../src/components/playground/automata.ts";
 import { getLatestWriting, getPublishedPosts } from "../../src/data/blog.ts";
 import { getPublicResearch, getResearchPreview } from "../../src/data/research.ts";
 
@@ -43,18 +42,4 @@ test("Life filters private photo records even when the rest of the entry is read
   const privateEntry = { ...published, slug: "private", photo: { ...published.photo, publication: "private" } };
   assert.deepEqual(getPublishedLifeEntries([privateEntry, published]), [published]);
   assert.deepEqual(getPublishedLifeEntries([privateEntry]), []);
-});
-
-test("cellular automata advance by rule without wrapping edges", () => {
-  const blinker = makeBoard("blinker");
-  const verticalBlinker = stepLife(blinker);
-  assert.equal(verticalBlinker.filter(Boolean).length, 3);
-  assert.deepEqual(stepLife(verticalBlinker), blinker);
-  const edge = makeBoard("blank");
-  edge[0] = edge[1] = edge[7] = true;
-  assert.deepEqual(stepLife(edge), makeBoard("blank"));
-  const seed = [false, false, true, false, false];
-  assert.deepEqual(stepElementary(seed, 30), [false, true, true, true, false]);
-  assert.deepEqual(stepElementary(seed, 90), [false, true, false, true, false]);
-  assert.deepEqual(stepElementary([true, false, false], 90), [false, true, false]);
 });

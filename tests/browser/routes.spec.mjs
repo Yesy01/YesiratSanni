@@ -132,3 +132,53 @@ test("Work catalogue collapses repeatedly and returns keyboard focus", async ({ 
     await expect(summary).toHaveText(/Show more software/, { useInnerText: true });
   }
 });
+
+test("route metadata follows the configured public mount and article excerpt", async ({ page }) => {
+  const expectedBase = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "");
+  const descriptions = new Set();
+  for (const route of contentRoutes) {
+    await page.goto(mounted(route));
+    const description = await page.locator('meta[name="description"]').getAttribute("content");
+    expect(description).toBeTruthy();
+    expect(descriptions.has(description)).toBe(false);
+    descriptions.add(description);
+    await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", description);
+    await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute("content", description);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", await page.title());
+    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute("content", await page.title());
+    const canonical = route === "/expressions/" ? "/playground/" : route;
+    const link = page.locator('link[rel="canonical"]');
+    const url = new URL(await link.getAttribute("href"));
+    expect(url.pathname).toBe(mounted(canonical));
+    if (expectedBase) expect(url.href).toBe(expectedBase + canonical);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", url.href);
+    if (route.startsWith("/blog/") && route !== "/blog/") {
+      expect(description).toContain("make speed easy to achieve and depth easier to fake.");
+      await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "article");
+    }
+  }
+});
+
+test("browser loads an ivory and oxblood favicon at tab size", async ({ page }) => {
+  await page.goto(mounted("/"));
+  const metrics = await page.locator('link[rel="icon"]').evaluate(async (link) => {
+    const image = new Image();
+    image.src = link.href;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 16;
+    const context = canvas.getContext("2d");
+    context.drawImage(image, 0, 0, 16, 16);
+    const rgba = context.getImageData(0, 0, 16, 16).data;
+    let ivory = 0;
+    let oxblood = 0;
+    for (let i = 0; i < rgba.length; i += 4) {
+      if (rgba[i] > 235 && rgba[i + 1] > 230 && rgba[i + 2] > 220 && rgba[i + 3] > 240) ivory++;
+      if (rgba[i] === 112 && rgba[i + 1] === 45 && rgba[i + 2] === 61 && rgba[i + 3] === 255) oxblood++;
+    }
+    return { pathname: new URL(image.src).pathname, ivory, oxblood };
+  });
+  expect(metrics.pathname).toBe(mounted("/favicon.svg"));
+  expect(metrics.ivory).toBeGreaterThan(12);
+  expect(metrics.oxblood).toBeGreaterThan(100);
+});

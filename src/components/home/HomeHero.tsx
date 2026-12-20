@@ -19,7 +19,7 @@ export function HomeHero() {
       </h1>
       <div className="signature-intro">
         <h2>Systems, people and possibilities.</h2>
-        <p>I&apos;m pursuing {identity.academicProgramme}. I&apos;m interested in how systems work, how people think, how trust is established and how ideas become useful things.</p>
+        <p>I&apos;m pursuing {identity.academicProgramme}. I&apos;m interested in how secure systems work and the assumptions they make about trust, how AI is shaping human cognition, and how ideas become useful things.</p>
         <div className="signature-links">
           <a href="#selected-work">Selected work <span aria-hidden="true">↓</span></a>
           <Link href="/about/">About</Link>

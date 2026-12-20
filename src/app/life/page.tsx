@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/data/metadata";
 import { EditorialMedia } from "@/components/editorial/EditorialMedia";
 import { InteriorHeading, InteriorPage } from "@/components/editorial/InteriorPage";
 import { getPublishedLifeEntries } from "@/data/life";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/life/",
   title: "Life",
   description: "Photographs and notes from life off the clock.",
-};
+});
 
 export default function LifePage() {
   const published = getPublishedLifeEntries();

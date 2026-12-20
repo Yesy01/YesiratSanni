@@ -70,7 +70,7 @@ test("Work is grouped by contribution and preserves the existing project records
 
   const study = workshop.getByText("Read case study: How we taught cellular automata");
   await study.click();
-  await expect(workshop.getByText("Each student left with a working simulation.", { exact: false })).toBeVisible();
+  await expect(workshop.getByText("Each student left with a working simulation,", { exact: false })).toBeVisible();
 
   await workshop.getByRole("button", { name: "Collapse case study" }).click();
   await expect(workshop.locator("summary")).toBeFocused();
@@ -105,7 +105,7 @@ test("Work is grouped by contribution and preserves the existing project records
 test("About preserves old fragments and Work links to the experience summary", async ({ page }) => {
   await page.goto(mounted("/projects/"));
   const links = page.getByRole("link", { name: "Related experience on About" });
-  await expect(links).toHaveCount(2);
+  await expect(links).toHaveCount(1);
   for (const link of await links.all()) await expect(link).toHaveAttribute("href", mounted("/about/#experience"));
   await links.first().click();
   await expect(page).toHaveURL(mounted("/about/#experience"));
@@ -169,33 +169,6 @@ test("legacy Expressions links to Playground without surfacing Podcast", async (
   await expect(page.locator("canvas")).toHaveCount(0);
 });
 
-test("Playground demos step, edit and reset under reduced motion", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(mounted("/playground/"));
-  const life = page.getByRole("region", { name: "Conway’s Game of Life" });
-  await life.getByLabel("Starting pattern").selectOption("blinker");
-  await expect(life.getByRole("status")).toHaveText("Generation 0 · Live cells 3");
-  await life.getByRole("button", { name: "Step" }).click();
-  await expect(life.getByRole("status")).toHaveText("Generation 1 · Live cells 3");
-  await expect(life.getByRole("button", { name: "Row 3, column 4" })).toHaveAttribute("aria-pressed", "true");
-  await life.getByRole("button", { name: "Row 1, column 1" }).focus();
-  await page.keyboard.press("ArrowRight");
-  const secondCell = life.getByRole("button", { name: "Row 1, column 2" });
-  await expect(secondCell).toBeFocused();
-  await page.keyboard.press("Space");
-  await expect(secondCell).toHaveAttribute("aria-pressed", "true");
-  await life.getByRole("button", { name: "Reset" }).click();
-  await expect(life.getByRole("status")).toHaveText("Generation 0 · Live cells 3");
-
-  const elementary = page.getByRole("region", { name: "One-dimensional automata" });
-  await elementary.getByLabel("Rule", { exact: true }).selectOption("90");
-  await elementary.getByRole("button", { name: "Step" }).click();
-  await expect(elementary.getByRole("status")).toHaveText("Generation 1 · Live columns 10, 12");
-  await elementary.getByRole("button", { name: "Reset" }).click();
-  await expect(elementary.getByRole("status")).toHaveText("Generation 0 · Live columns 11");
-  await expect(page.locator("canvas")).toHaveCount(0);
-});
-
 test("Now shows a dated update without obsolete coursework or animation", async ({ page }) => {
   await page.goto(mounted("/now/"));
   await expect(page.locator('time[datetime="2026-12-18"]')).toBeVisible();
@@ -214,15 +187,18 @@ test("Life publishes the approved photo entry and preserves the About anchor", a
   expect(await page.getByRole("main").getByRole("img").evaluate((image) => new URL(image.currentSrc).pathname)).toContain(mounted("/images/home/portrait-square-"));
 });
 
-test("Playground preserves a readable static fallback without JavaScript", async ({ browser, baseURL }) => {
+test("Playground source links work without JavaScript", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
   try {
     await page.goto(new URL(mounted("/playground/"), baseURL).href);
-    await expect(page.getByText(/The starting patterns are shown below/)).toBeVisible();
-    await expect(page.getByRole("grid", { name: "Game of Life board" })).toBeVisible();
-    for (const step of await page.getByRole("button", { name: "Step" }).all()) {
-      await expect(step).toBeDisabled();
+    const sources = page.getByRole("link", { name: "Open sketch and creator credit on OpenProcessing" });
+    await expect(sources).toHaveCount(2);
+    for (const [index, sketch] of ["3085669", "3085650"].entries()) {
+      await expect(sources.nth(index)).toBeVisible();
+      await expect(sources.nth(index)).toHaveAttribute("href", `https://openprocessing.org/sketch/${sketch}`);
     }
+    await expect(page.getByRole("link", { name: "View the collection on OpenProcessing" })).toBeVisible();
+    await expect(page.locator("iframe")).toHaveCount(0);
   } finally {
     await page.close();
   }
@@ -233,7 +209,7 @@ test("interaction transitions respect motion preference and preserve keyboard fo
   const navigation = page.getByRole("navigation", { name: "Primary" });
   const playground = navigation.getByRole("link", { name: "Playground" });
   await expect(playground).toHaveCSS("transition-duration", "0.14s, 0.14s");
-  await page.emulateMedia({ reducedMotion: "reduce", forcedColors: "active" });
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(playground).toHaveCSS("transition-property", "none");
 
   const skip = page.getByRole("link", { name: "Skip to content" });
@@ -241,51 +217,57 @@ test("interaction transitions respect motion preference and preserve keyboard fo
   await page.keyboard.press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
 
-  const empty = page.getByRole("button", { name: "Row 1, column 1" });
-  const filled = page.getByRole("button", { name: "Row 3, column 4" });
-  const color = (cell) => cell.evaluate((button) => getComputedStyle(button).backgroundColor);
-  expect(await color(empty)).not.toBe(await color(filled));
-  await empty.focus();
-  await expect(empty).toHaveCSS("outline-style", "solid");
+  const source = page.getByRole("link", { name: /creator credit/ }).first();
+  await expect(source).toHaveCSS("transition-property", "none");
+  await source.focus();
+  await expect(source).toBeFocused();
+  await expect(source).toHaveCSS("outline-style", "solid");
 });
 
-test("OpenProcessing loads only on request and retains source links", async ({ page }) => {
+test("Playground keeps static artwork credits, licences and direct links", async ({ page }) => {
   const requests = [];
-  await page.route("https://openprocessing.org/**", async (route) => {
-    requests.push(route.request().url());
-    await route.fulfill({ contentType: "text/html", body: "<p>Sketch fixture</p>" });
+  page.on("request", (request) => {
+    if (new URL(request.url()).hostname === "openprocessing.org") requests.push(request.url());
   });
   await page.goto(mounted("/playground/"));
   const first = page.getByRole("article", { name: "From Simplicity to Complexity" });
   const second = page.getByRole("article", { name: "The Golden Order" });
   for (const [card, sketch] of [[first, "3085669"], [second, "3085650"]]) {
+    await expect(card.getByRole("link", { name: "YESIRAT ADESOLA" })).toHaveAttribute("href", "https://openprocessing.org/user/622134/");
     await expect(card.getByRole("link", { name: /creator credit/ })).toHaveAttribute("href", `https://openprocessing.org/sketch/${sketch}`);
     await expect(card.getByRole("link", { name: "CC BY-NC-SA 3.0" })).toHaveAttribute("href", "https://creativecommons.org/licenses/by-nc-sa/3.0/");
-    await expect(card.locator("iframe")).toHaveCount(0);
   }
-  expect(requests).toEqual([]);
-  const toggle = first.getByRole("button", { name: "Load sketch" });
-  await toggle.focus();
-  await page.keyboard.press("Enter");
-  const frame = first.locator('iframe[title="From Simplicity to Complexity"]');
-  await expect(first.frameLocator("iframe").getByText("Sketch fixture")).toBeVisible();
-  await expect(frame).toHaveAttribute("src", "https://openprocessing.org/sketch/3085669/embed/");
-  expect(requests).toEqual(["https://openprocessing.org/sketch/3085669/embed/"]);
-  await expect(second.locator("iframe")).toHaveCount(0);
-  const unload = first.getByRole("button", { name: "Unload sketch" });
-  await expect(unload).toBeFocused();
-  await unload.press("Enter");
-  await expect(frame).toHaveCount(0);
+  await expect(first.getByText("An interactive creative coding sketch.")).toBeVisible();
+  await expect(second.getByRole("link", { name: "The Geometry of Beauty" })).toHaveAttribute("href", "https://openprocessing.org/curation/91457");
   await expect(page.getByRole("link", { name: "View the collection on OpenProcessing" })).toHaveAttribute("href", "https://openprocessing.org/curation/91457");
+  await expect(page.locator("iframe")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /load sketch/i })).toHaveCount(0);
+  expect(requests).toEqual([]);
 });
 
 test("Now offers a prefilled call request", async ({ page }) => {
   await page.goto(mounted("/now/"));
-  const services = page.getByRole("region", { name: "Services" });
+  const services = page.getByRole("region", { name: "Work with me" });
   const href = await services.getByRole("link", { name: "Request a call" }).getAttribute("href");
   const request = new URL(href);
   expect(request.protocol).toBe("mailto:");
   expect(request.pathname).toBe("theyesiratsanni@gmail.com");
   expect(request.searchParams.get("subject")).toBe("Request a call");
   expect(request.searchParams.get("body")).toContain("Preferred times and time zone:");
+});
+
+test("approved editorial copy uses consistent project descriptions, excerpts and contact", async ({ page }) => {
+  await page.goto(mounted("/"));
+  const selectedWork = page.getByRole("region", { name: "Selected work" });
+  const issueAtlas = selectedWork.getByRole("heading", { name: "IssueAtlas" }).locator("..");
+  const description = await issueAtlas.locator("p").innerText();
+  expect(description).toContain("cloud infrastructure");
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Email" })).toHaveAttribute("href", "mailto:theyesiratsanni@gmail.com");
+  const writing = page.getByRole("region", { name: "Latest writing" });
+  await expect(writing.locator("p")).toContainText("make speed easy to achieve and depth easier to fake.");
+  await selectedWork.getByRole("link", { name: "View all work" }).click();
+  await expect(page.locator("#issueatlas .editorial-prose p").first()).toHaveText(description);
+  await expect(page.locator("#issueatlas .interior-meta")).toContainText("Completed coursework");
+  await expect(page.locator("#monarch .interior-meta")).toContainText("Shipped");
+  await expect(page.locator("#redbrick-hacks-iii").getByRole("link")).toHaveCount(0);
 });

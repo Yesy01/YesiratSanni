@@ -14,6 +14,7 @@ const selectedWork = [
 export function HomeContent() {
   const latestWriting = getLatestWriting();
   const research = getResearchPreview();
+  const researchExcerpt = research?.preview ?? research?.summary;
   return (
     <>
       <section className="editorial-shell homepage-work" id="selected-work" aria-labelledby="selected-work-heading">
@@ -32,7 +33,7 @@ export function HomeContent() {
             return (
               <article key={slug}>
                 <h3>{project.title}</h3>
-                <p>{project.excerpt}</p>
+                <p>{project.problem}</p>
                 <a href={proof.href} aria-label={`${proof.label}: ${project.title}`}>
                   {proof.label} <span aria-hidden="true">↗</span>
                 </a>
@@ -56,7 +57,7 @@ export function HomeContent() {
             <section id="research" aria-labelledby="home-research">
               <h2 id="home-research">{research.status === "in-progress" ? "Currently researching" : "Currently exploring"}</h2>
               <h3><Link href={`/research/#${research.slug}`}>{research.title}</Link></h3>
-              {research.summary && <p>{research.summary}</p>}
+              {researchExcerpt && <p>{researchExcerpt}</p>}
               <Link href="/research/">View all research</Link>
             </section>
           ) : <span id="research" />}

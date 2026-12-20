@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/data/metadata";
 import Link from "next/link";
 import { InteriorHeading, InteriorPage } from "@/components/editorial/InteriorPage";
 import { WritingMeta } from "@/components/editorial/WritingMeta";
 import { getPublishedPosts } from "@/data/blog";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/blog/",
   title: "Writing",
   description: "Essays and reflections on technology, learning and the ideas I keep returning to.",
-};
+});
 
 export default function BlogPage() {
   const posts = getPublishedPosts();

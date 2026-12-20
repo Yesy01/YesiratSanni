@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/data/metadata";
 import Link from "next/link";
 import { InteriorHeading, InteriorPage } from "@/components/editorial/InteriorPage";
-import { siteUrl } from "../../../site.config.mjs";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/expressions/",
   title: "Expressions",
-  alternates: { canonical: `${siteUrl.replace(/\/$/, "")}/playground/` },
-  robots: { index: false, follow: true },
-};
+  description: "Find creative coding experiments in Playground and essays in Writing.",
+  canonicalPath: "/playground/",
+  noIndex: true,
+});
 
 export default function ExpressionsPage() {
   return (

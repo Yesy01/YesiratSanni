@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/data/metadata";
 import { InteriorHeading, InteriorPage } from "@/components/editorial/InteriorPage";
 import { getPublicResearch, type ResearchRecord } from "@/data/research";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/research/",
   title: "Research",
   description: "Undergraduate thesis, formal research and exploratory interests in cryptography, security and cognition.",
-};
+});
 
 const statusLabel = {
   exploring: "Exploring",

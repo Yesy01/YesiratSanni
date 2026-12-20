@@ -15,10 +15,3 @@ for (const route of contentRoutes) {
     await checkAccessibility(page);
   });
 }
-
-test("axe after stepping a Playground simulation", async ({ page }) => {
-  await page.goto(mounted("/playground/"));
-  await page.getByRole("region", { name: "Conway’s Game of Life" }).getByRole("button", { name: "Step" }).click();
-  await expect(page.getByRole("navigation", { name: "Primary" })).toBeVisible();
-  await checkAccessibility(page);
-});

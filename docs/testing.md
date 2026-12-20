@@ -43,7 +43,7 @@ CFFIXED_USER_HOME="$(mktemp -d)" npm run test:e2e -- --project=firefox
 | `typecheck` | Runs `next typegen` and then strict TypeScript with no output emit. Generated declarations are ignored by Git. |
 | `test:unit` | Node.js fixture tests check accepted exports and failure cases for route, mount, reference, fragment, and disclosure checks. |
 | `test:artifact` | Checks the exported content route set and required framework files. It resolves local links, HTML asset references, CSS URLs, fragments, and favicon paths. It rejects unexpected pages, symlinks, common private filenames, and common credential patterns. It does not crawl external sites or guarantee a secret-free artifact. |
-| `test:e2e` | Exercises static output through a loopback test server, including HTTP 404 status, navigation and focus, project views and filters, blog articles and filters, image/font loading, motion preferences, Playground keyboard controls and static fallback, and unexpected browser errors. |
+| `test:e2e` | Exercises static output through a loopback test server, including HTTP 404 status, navigation and focus, project views and filters, blog articles and filters, image/font loading, motion preferences, Playground link destinations, keyboard focus and availability without JavaScript, and unexpected browser errors. |
 
 Add intended static paths to the [route contract](../scripts/route-contract.mjs). Published blog slugs come from [blog records](../src/data/blog.ts). Keep the unit tests aligned with intentional validator changes.
 
@@ -51,6 +51,6 @@ Add intended static paths to the [route contract](../scripts/route-contract.mjs)
 
 [Playwright](../playwright.config.mjs) runs the full suite on desktop Chromium at 1440×900. Route and keyboard checks also run on tablet Chromium at 768×1024, mobile Chromium at 390×844, desktop Firefox, and mobile-sized WebKit. Automated WebKit does not replace testing on physical Safari devices. `npm run test:e2e -- --project=chromium` runs the desktop suite alone.
 
-Axe scans each content route and the stepped Playground state on desktop Chromium. ESLint checks source patterns. Axe checks detectable accessibility issues in rendered browser states. Neither establishes WCAG 2.2 AA compliance. Review screen-reader behavior, keyboard focus visibility, zoom/reflow, touch targets, and text on imagery manually.
+Axe scans each content route on desktop Chromium. ESLint checks source patterns. Axe checks detectable accessibility issues in rendered browser states. Neither establishes WCAG 2.2 AA compliance. Review screen-reader behavior, keyboard focus visibility, zoom/reflow, touch targets, and text on imagery manually.
 
-Visual regression is currently a manual before-and-after comparison. Compare approved screenshots when UI changes are intentional. Use the starting or a known stepped pattern when comparing Playground captures. Local gates passed on both mounts at the implementation checkpoint. A GitHub-hosted run and physical-device review are separate checks. Failure traces and Playwright reports are ignored by Git.
+Visual regression is currently a manual before-and-after comparison. Compare approved screenshots when UI changes are intentional. Live sketch accessibility is separate from the portfolio’s checks. Local gates passed on both mounts at the implementation checkpoint. A GitHub-hosted run and physical-device review are separate checks. Failure traces and Playwright reports are ignored by Git.

@@ -18,7 +18,7 @@ export type WorkEntry = {
   slug: string;
   title: string;
   category: WorkCategory;
-  status?: ProjectSummary["status"] | "completed";
+  status?: ProjectSummary["status"];
   context?: string;
   excerpt: string;
   contribution?: string;
@@ -29,11 +29,9 @@ export type WorkEntry = {
 };
 
 const projectContexts: Partial<Record<string, Pick<WorkEntry, "context" | "contribution" | "caseStudy">>> = {
-  issueatlas: { context: "Coursework collaboration" },
-  blockchain: { context: "Coursework" },
+  issueatlas: { context: "Collaborative project" },
   "lumaa-spring-2025-swe": { context: "Full-stack project · Shared repository contributions" },
   "portfolio-dashboard": { context: "Independent analytics project" },
-  compliantnode: { context: "Coursework exercise" },
   "scrooge-coin": { context: "Coursework exercise" },
   "pixels-that-think": {
     context: "2025 edition · Workshop collaboration",
@@ -43,7 +41,7 @@ const projectContexts: Partial<Record<string, Pick<WorkEntry, "context" | "contr
       sections: [
         { label: "Starting point", text: "Many of the high school students were new to coding. We started by acting out the rules together before opening a code editor." },
         { label: "Approach", text: "We moved from one-dimensional rules to Conway’s Game of Life, then helped students turn grid updates into working code." },
-        { label: "Outcome", text: "The 2025 write-up reports 160 participants across four weeks. Each student left with a working simulation." },
+        { label: "Outcome", text: "160 participants across four weeks. Each student left with a working simulation, having been introduced to computational thinking, critical thinking and problem-solving through code." },
       ],
     },
   },
@@ -86,8 +84,7 @@ const portfolioEntries: WorkEntry[] = [
   {
     slug: "property-business-development", title: "Business development at Rydal Mews", category: "business",
     status: "completed", context: "Professional role", visibility: "public",
-    excerpt: "Property business development in Lagos.",
-    contribution: "I supported partnerships and proposals, produced property content and worked on sales and rentals.",
+    excerpt: "Business development and property management in Lagos. Straight out of high school, I supported partnerships and proposals, produced property content, and worked on property sales and rentals.",
     experienceHref: "/about/#experience",
   },
   {
@@ -95,7 +92,6 @@ const portfolioEntries: WorkEntry[] = [
     status: "completed", context: "Team initiative", visibility: "public",
     excerpt: "A national hackathon at Ashoka University.",
     contribution: "As lead operations manager, I coordinated finalist selection, volunteers, campus logistics and participant onboarding.",
-    experienceHref: "/about/#experience",
   },
 ];
 

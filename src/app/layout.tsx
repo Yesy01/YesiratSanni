@@ -27,33 +27,8 @@ export const metadata: Metadata = {
     default: identity.compactName,
     template: `%s | ${identity.compactName}`,
   },
-  description:
-    "Engineering with intent. Practical systems, fast learning, and clearly documented reasoning.",
   icons: {
-    icon: `${basePath}/favicon.svg`,
-  },
-  openGraph: {
-    title: identity.compactName,
-    description:
-      "Engineering with intent through practical systems, applied security, research, and product thinking.",
-    url: siteUrl,
-    siteName: identity.compactName,
-    type: "website",
-    images: [
-      {
-        url: "/og-default.png",
-        width: 1200,
-        height: 630,
-        alt: identity.compactName,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: identity.compactName,
-    description:
-      "Building real systems with proof, restraint, and clear documentation.",
-    images: ["/og-default.png"],
+    icon: { url: `${basePath}/favicon.svg`, type: "image/svg+xml", sizes: "any" },
   },
 };
 
@@ -66,7 +41,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
-      lang="en"
+      lang="en-GB"
       className={`${ibmPlexMono.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable} ${yesiratEditorial.variable}`}
     >
       <head />

@@ -17,4 +17,4 @@ export const siteUrl =
     ? isUserSite
       ? `https://${owner}.github.io`
       : `https://${owner}.github.io/${repository}`
-    : "https://yesiratsanni.com");
+    : `https://yesy01.github.io${basePath}`);

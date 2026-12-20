@@ -5,6 +5,7 @@ import type { WorkEntry } from "@/data/work";
 
 const statuses: Record<NonNullable<WorkEntry["status"]>, string> = {
   shipped: "Shipped",
+  coursework: "Completed coursework",
   pilot: "Pilot",
   "in-progress": "In progress",
   archived: "Archived",

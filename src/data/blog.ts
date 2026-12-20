@@ -29,7 +29,7 @@ const blogPosts: readonly BlogPost[] = [
     author: identity.compactName,
     topics: ["Technology", "Education"],
     excerpt:
-      "A reflection on studying computer science seriously in a time when LLMs make speed easy but depth easier to fake.",
+      "A reflection on studying computer science seriously in a time when LLMs make speed easy to achieve and depth easier to fake.",
     body: [
       "Studying computer science right now feels strange.",
       "Everything is moving so fast that not using LLMs can make you feel almost obsolete. New tools appear every week, people are building faster than ever, and there is this constant pressure to keep up or get left behind. As a student, it can feel like everyone else has found some secret speed boost and you are sabotaging yourself if you do not use it too.",
