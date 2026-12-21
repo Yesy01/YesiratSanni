@@ -25,6 +25,7 @@ export type WorkEntry = {
   caseStudy?: CaseStudy;
   proofs?: readonly ProjectProof[];
   experienceHref?: string;
+  cvReference?: boolean;
   visibility: "public" | "draft";
 };
 
@@ -92,6 +93,7 @@ const portfolioEntries: WorkEntry[] = [
     status: "completed", context: "Team initiative", visibility: "public",
     excerpt: "A national hackathon at Ashoka University.",
     contribution: "As lead operations manager, I coordinated finalist selection, volunteers, campus logistics and participant onboarding.",
+    cvReference: true,
   },
 ];
 

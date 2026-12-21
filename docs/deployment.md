@@ -23,6 +23,10 @@ GitHub Pages uses Actions-based deployment. Production targets [yesiratsanni.com
 2. During the approved release window, confirm that Pages uses **GitHub Actions** and the deployment environment allows only `main`. Set the Pages custom domain to `yesiratsanni.com` and confirm GitHub reports a valid DNS configuration. The apex A records and `www` CNAME already point to GitHub Pages. Preserve mail routing records and rules. Actions-based Pages deployments read the domain from repository settings.
 3. Merge the approved PR. Record the release commit and workflow run. Wait for a valid certificate and enforced HTTPS. Check the apex, the `www` redirect, the previous GitHub Pages URL and a deep link, the 404 status, images and fonts, favicon, `/sitemap.xml`, `/robots.txt`, canonical URLs and the shared social card. Check mail delivery through a separate authorised test. At a repository subpath, `robots.txt` in the export does not govern crawling at the hostname root.
 
+## Web Analytics
+
+The shared layout loads the manual [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/get-started/) beacon once per document on the production HTTPS origin. The subpath export and localhost make no analytics request. The site identifier in the layout is public. Use manual mode in Cloudflare to avoid injecting a second beacon. After an approved deployment, use browser network tools to check the script and its `/cdn-cgi/rum` request, then confirm the visit in the site's Web Analytics dashboard. Updating analytics does not require changing DNS or email routing.
+
 ## Recovery and troubleshooting
 
 - **Failed validation.** Open the failing matrix job, confirm its mount and public URL, and reproduce that mode locally. Fix the failure and rerun the gates. A failed job must not be bypassed to publish.

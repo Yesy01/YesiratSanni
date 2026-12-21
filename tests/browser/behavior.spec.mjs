@@ -102,6 +102,25 @@ test("Work is grouped by contribution and preserves the existing project records
   }
 });
 
+test("About downloads the approved CV and RedBrick references it", async ({ page, request }) => {
+  const cvUrl = mounted("/cv/yesirat-sanni.pdf");
+  await page.goto(mounted("/about/"));
+  const experience = page.getByRole("region", { name: "Experience and education" });
+  const cv = experience.getByRole("link", { name: "Download CV (PDF)" });
+  await expect(cv).toHaveAttribute("href", cvUrl);
+  const download = page.waitForEvent("download");
+  await cv.click();
+  expect((await download).suggestedFilename()).toBe("yesirat-sanni.pdf");
+  const response = await request.get(cvUrl);
+  expect(response.ok()).toBe(true);
+  expect(response.headers()["content-type"]).toContain("application/pdf");
+  expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+
+  await page.goto(mounted("/projects/"));
+  const redbrick = page.locator("#redbrick-hacks-iii");
+  await expect(redbrick.getByRole("link", { name: "Related experience in my CV (PDF)" })).toHaveAttribute("href", cvUrl);
+});
+
 test("About preserves old fragments and Work links to the experience summary", async ({ page }) => {
   await page.goto(mounted("/projects/"));
   const links = page.getByRole("link", { name: "Related experience on About" });
@@ -120,8 +139,6 @@ test("About preserves old fragments and Work links to the experience summary", a
   await page.goto(mounted("/about/#off-the-clock"));
   await expect(page.getByRole("heading", { name: "Off the clock" })).toBeInViewport();
   await expect(page.getByText(/eggs and ketchup/)).toBeVisible();
-  await expect(page.getByRole("link", { name: /download.*cv/i })).toHaveCount(0);
-  await expect(page.getByText(/find out more.*CV/)).toHaveCount(0);
 });
 
 test("Work catalogue remains reversible without JavaScript", async ({ browser, baseURL }) => {
@@ -269,5 +286,4 @@ test("approved editorial copy uses consistent project descriptions, excerpts and
   await expect(page.locator("#issueatlas .editorial-prose p").first()).toHaveText(description);
   await expect(page.locator("#issueatlas .interior-meta")).toContainText("Completed coursework");
   await expect(page.locator("#monarch .interior-meta")).toContainText("Shipped");
-  await expect(page.locator("#redbrick-hacks-iii").getByRole("link")).toHaveCount(0);
 });
