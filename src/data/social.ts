@@ -1,4 +1,4 @@
-export const contactEmail = "theyesiratsanni@gmail.com";
+export const contactEmail = "hello@yesiratsanni.com";
 
 export const socialChannels = [
   {

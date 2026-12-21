@@ -58,8 +58,8 @@ jobs:
         run: |
           if [[ "$PACKAGE_PAGES" == true && "$PAGES_BASE_PATH" == "$RELEASE_BASE_PATH" ]]; then
             printf 'NEXT_PUBLIC_SITE_URL=%s\n' "$RELEASE_BASE_URL" >> "$GITHUB_ENV"
-          elif [[ -z "$PAGES_BASE_PATH" ]]; then
-            printf 'NEXT_PUBLIC_SITE_URL=https://%s.github.io\n' "${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
+          else
+            node --input-type=module -e 'import { siteUrl } from "./site.config.mjs"; console.log(`NEXT_PUBLIC_SITE_URL=${siteUrl}`)' >> "$GITHUB_ENV"
           fi
       - name: Build static export
         run: npm run build

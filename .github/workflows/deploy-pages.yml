@@ -25,12 +25,13 @@ jobs:
       - name: Read Pages settings
         id: pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
-      - name: Require a supported mount
+      - name: Require the production domain at the root mount
         env:
           PAGES_MOUNT: ${{ steps.pages.outputs.base_path }}
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
         run: |
-          if [[ -n "$PAGES_MOUNT" && "$PAGES_MOUNT" != "/${GITHUB_REPOSITORY#*/}" ]]; then
-            echo 'Pages mount does not match either supported validation mode.' >&2
+          if [[ -n "$PAGES_MOUNT" || "${PAGES_URL%/}" != 'https://yesiratsanni.com' ]]; then
+            echo 'Set the GitHub Pages custom domain to yesiratsanni.com before deploying.' >&2
             exit 1
           fi
 

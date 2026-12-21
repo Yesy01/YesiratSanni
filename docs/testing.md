@@ -45,7 +45,7 @@ CFFIXED_USER_HOME="$(mktemp -d)" npm run test:e2e -- --project=firefox
 | `test:artifact` | Checks the exported content route set and required framework files. It resolves local links, HTML asset references, CSS URLs, fragments, and favicon paths. It rejects unexpected pages, symlinks, common private filenames, and common credential patterns. It does not crawl external sites or guarantee a secret-free artifact. |
 | `test:e2e` | Exercises static output through a loopback test server, including HTTP 404 status, navigation and focus, project views and filters, blog articles and filters, image/font loading, motion preferences, Playground link destinations, keyboard focus and availability without JavaScript, and unexpected browser errors. |
 
-Add intended static paths to the [route contract](../scripts/route-contract.mjs). Published blog slugs come from [blog records](../src/data/blog.ts). Keep the unit tests aligned with intentional validator changes.
+Add intended static paths to the [route inventory](../src/data/routes.ts). The route contract checks the combined inventory and the sitemap uses the indexable entries. Published blog slugs come from [blog records](../src/data/blog.ts). Keep the unit tests aligned with intentional validator changes.
 
 ## Browser and accessibility coverage
 

@@ -1,10 +1,6 @@
-import { getPublishedPosts } from "../src/data/blog.ts";
+import { indexableRoutes, unlistedRoutes } from "../src/data/routes.ts";
 
-// Add new static public pages here. Article routes follow the published records.
-export const contentRoutes = [
-  "/", "/about/", "/projects/", "/research/", "/now/", "/playground/", "/life/", "/expressions/", "/blog/", "/podcast/",
-  ...getPublishedPosts().map(({ slug }) => `/blog/${slug}/`),
-];
+export const contentRoutes = [...indexableRoutes, ...unlistedRoutes];
 
 if (contentRoutes.some((route) => !/^\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)*$/.test(route)) ||
     new Set(contentRoutes).size !== contentRoutes.length) {

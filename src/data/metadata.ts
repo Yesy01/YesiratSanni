@@ -11,7 +11,7 @@ type PageMetadata = {
   article?: { author: string; publishedAt?: string };
 };
 
-const publicUrl = (path: string) => `${siteUrl.replace(/\/+$/, "")}${path}`;
+export const publicUrl = (path: string) => `${siteUrl.replace(/\/+$/, "")}${path}`;
 
 export function pageMetadata({ path, title, description, canonicalPath = path, noIndex, article }: PageMetadata): Metadata {
   const shareTitle = title ? `${title} | ${identity.compactName}` : identity.compactName;

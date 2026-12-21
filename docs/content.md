@@ -27,11 +27,11 @@ The existing [project data](../src/data/projects.ts) remains authoritative for p
 
 ## Intentional routes and metadata
 
-Add an App Router page under [`src/app`](../src/app) only when the new public route is approved. Update the [route contract](../scripts/route-contract.mjs) for static pages and the [navigation data](../src/data/nav.ts) if the route belongs in the menu. Validate the artifact and an internal or direct entry at both mounts.
+Add an App Router page under [`src/app`](../src/app) only when the new public route is approved. Update the [route inventory](../src/data/routes.ts) for static pages and the [navigation data](../src/data/nav.ts) if the route belongs in the menu. Validate the artifact and an internal or direct entry at both mounts.
 
 The [design system](design-system.md) records the shared identity and transitional navigation destinations.
 
-Use a page’s `metadata` export for its title and description. Common defaults, the favicon, and social images are in the [root layout](../src/app/layout.tsx). Blog article metadata comes from its record. Coordinate public URL changes with [deployment](deployment.md). The shared metadata helper supplies route-specific canonical URLs, Open Graph and Twitter titles and descriptions. The social image is shared. Configure the base URL and mount before release.
+Use a page’s `metadata` export for its title and description. Common defaults, the favicon, and social images are in the [root layout](../src/app/layout.tsx). Blog article metadata comes from its record. Coordinate public URL changes with [deployment](deployment.md). The shared metadata helper supplies route-specific canonical URLs, Open Graph and Twitter titles and descriptions. The social image is shared. The sitemap uses the indexable route inventory and published blog records. Keep unlisted routes out of the sitemap and mark them `noindex` in their page metadata.
 
 - **Life.** Add vetted entries in [life.ts](../src/data/life.ts). Only approved photograph derivatives should enter the app or export. Categories appear when they have a published entry.
 - **Now.** Set the reviewed-on date in [now.ts](../src/data/now.ts) when the page is reviewed. The current thesis and latest published writing use the shared records. Review the services copy and prefilled contact link in the [Now page](../src/app/now/page.tsx).

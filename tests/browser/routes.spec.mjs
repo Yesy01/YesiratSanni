@@ -133,7 +133,7 @@ test("Work catalogue collapses repeatedly and returns keyboard focus", async ({ 
   }
 });
 
-test("route metadata follows the configured public mount and article excerpt", async ({ page }) => {
+test("route metadata follows the configured public mount and article excerpt", async ({ page, request }) => {
   const expectedBase = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "");
   const descriptions = new Set();
   for (const route of contentRoutes) {
@@ -152,11 +152,55 @@ test("route metadata follows the configured public mount and article excerpt", a
     expect(url.pathname).toBe(mounted(canonical));
     if (expectedBase) expect(url.href).toBe(expectedBase + canonical);
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", url.href);
+    const socialImage = new URL(mounted("/og-default.png"), url.origin);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", socialImage.href);
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", socialImage.href);
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+    if (route === "/") {
+      const image = await request.get(socialImage.pathname);
+      expect(image.ok()).toBe(true);
+      expect(image.headers()["content-type"]).toContain("image/png");
+      const png = await image.body();
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+    }
     if (route.startsWith("/blog/") && route !== "/blog/") {
       expect(description).toContain("make speed easy to achieve and depth easier to fake.");
       await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "article");
     }
   }
+});
+
+test("sitemap lists only indexable canonical routes and robots advertises it", async ({ page, request }) => {
+  const canonicalUrls = [];
+  let sitemapUrl;
+  for (const route of contentRoutes) {
+    await page.goto(mounted(route));
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+    const [robots] = await page.locator('meta[name="robots"]').evaluateAll((tags) =>
+      tags.map((tag) => tag.getAttribute("content")),
+    );
+    if (!robots?.includes("noindex")) canonicalUrls.push(canonical);
+    if (route === "/") sitemapUrl = new URL(mounted("/sitemap.xml"), canonical).href;
+  }
+
+  const sitemap = await request.get(mounted("/sitemap.xml"));
+  expect(sitemap.ok()).toBe(true);
+  expect(sitemap.headers()["content-type"]).toContain("application/xml");
+  const xml = await sitemap.text();
+  const locations = await page.evaluate((source) => {
+    const doc = new DOMParser().parseFromString(source, "application/xml");
+    return Array.from(doc.getElementsByTagName("loc"), (node) => node.textContent);
+  }, xml);
+  expect(locations.toSorted()).toEqual(canonicalUrls.toSorted());
+
+  const robots = await request.get(mounted("/robots.txt"));
+  expect(robots.ok()).toBe(true);
+  expect(robots.headers()["content-type"]).toContain("text/plain");
+  expect((await robots.text()).trim().split(/\r?\n/).filter(Boolean)).toEqual([
+    "User-Agent: *",
+    `Allow: ${mounted("/")}`,
+    `Sitemap: ${sitemapUrl}`,
+  ]);
 });
 
 test("browser loads an ivory and oxblood favicon at tab size", async ({ page }) => {

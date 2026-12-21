@@ -251,7 +251,7 @@ test("Now offers a prefilled call request", async ({ page }) => {
   const href = await services.getByRole("link", { name: "Request a call" }).getAttribute("href");
   const request = new URL(href);
   expect(request.protocol).toBe("mailto:");
-  expect(request.pathname).toBe("theyesiratsanni@gmail.com");
+  expect(request.pathname).toBe("hello@yesiratsanni.com");
   expect(request.searchParams.get("subject")).toBe("Request a call");
   expect(request.searchParams.get("body")).toContain("Preferred times and time zone:");
 });
@@ -262,7 +262,7 @@ test("approved editorial copy uses consistent project descriptions, excerpts and
   const issueAtlas = selectedWork.getByRole("heading", { name: "IssueAtlas" }).locator("..");
   const description = await issueAtlas.locator("p").innerText();
   expect(description).toContain("cloud infrastructure");
-  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Email" })).toHaveAttribute("href", "mailto:theyesiratsanni@gmail.com");
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Email" })).toHaveAttribute("href", "mailto:hello@yesiratsanni.com");
   const writing = page.getByRole("region", { name: "Latest writing" });
   await expect(writing.locator("p")).toContainText("make speed easy to achieve and depth easier to fake.");
   await selectedWork.getByRole("link", { name: "View all work" }).click();

@@ -27,9 +27,9 @@ The `#research` fragment points to the research preview and `#life` points to th
 |---|---|
 | Accessibility | On physical devices, check keyboard focus and disclosure controls, text zoom and reflow in Safari or Chrome, and touch targets and contrast. In VoiceOver or NVDA, review the pronunciation of Adésọ̀lá and the Playground’s artwork, licence and source link labels and focus order. Automated results cover part of WCAG 2.2 AA. |
 | Performance | Measure mobile loading and interaction latency. Set performance budgets, produce responsive image sizes, review font weights and preloads, and reduce serialized project and blog payloads where measurements justify it. |
-| Discoverability | Add and verify site-wide canonical URLs, route-specific Open Graph metadata, `sitemap.xml`, `robots.txt` and useful structured data. Coordinate public URLs with the hosting decision. The branded 404 and Expressions compatibility canonical are implemented. |
+| Discoverability | Verify canonical URLs, route-specific Open Graph metadata, `sitemap.xml` and `robots.txt` on the approved custom domain after cutover. Evaluate structured data separately. |
 | Publication | The standard export uses the approved Home, Life and black-and-white About portrait derivatives. Original photographs remain private. Add a CV download only after the owner supplies and approves the final public PDF. Keep research disclosures at the approved topic-only level. Obtain approval for new Life photographs and copy before including them in an export. |
-| Hosting and privacy | Confirm hosting and domain registration, configure and verify DNS and HTTPS after approval, and decide how to supply security headers. Evaluate privacy-conscious analytics only if there is a defined need. |
+| Hosting and privacy | Complete the approved GitHub Pages custom-domain cutover, verify HTTPS and decide how to supply security headers. Evaluate privacy-conscious analytics only if there is a defined need. |
 | Release readiness | Run the hosted CI matrix, activate branch and environment protections, verify the authorized deployment and deep links, and rehearse recovery. Set a routine for content reviews, dependency updates, and post-release checks. |
 
-See [Deployment and recovery](deployment.md) for the release and recovery process. Domain, design, analytics, and infrastructure choices remain pending until approved.
+See [Deployment and recovery](deployment.md) for the release and recovery process. Live domain activation and infrastructure changes remain pending release approval.
