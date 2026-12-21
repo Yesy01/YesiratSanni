@@ -13,8 +13,4 @@ export const basePath =
 
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (owner && repository
-    ? isUserSite
-      ? `https://${owner}.github.io`
-      : `https://${owner}.github.io/${repository}`
-    : "https://yesiratsanni.com");
+  (basePath ? `https://${owner?.toLowerCase() ?? "yesy01"}.github.io${basePath}` : "https://yesiratsanni.com");

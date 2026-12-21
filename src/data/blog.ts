@@ -1,37 +1,35 @@
-export type BlogCategory =
-  | "Politics"
-  | "Technical"
-  | "Life"
-  | "Adventure"
-  | "Learnings";
+import { identity } from "./identity.ts";
+
+export type WritingTopic =
+  | "Technology"
+  | "Mathematics"
+  | "Psychology"
+  | "Entrepreneurship"
+  | "Nigeria"
+  | "Education"
+  | "Personal reflections";
 
 export type BlogPost = {
   slug: string;
   title: string;
-  date: string;
+  publishedAt?: string;
   author: string;
-  categories: BlogCategory[];
+  topics: readonly WritingTopic[];
   excerpt: string;
-  body: string[];
+  body: readonly string[];
+  visibility: "public" | "draft" | "archived";
 };
 
-export const blogCategories: BlogCategory[] = [
-  "Politics",
-  "Technical",
-  "Life",
-  "Adventure",
-  "Learnings",
-];
-
-export const blogPosts: BlogPost[] = [
+const blogPosts: readonly BlogPost[] = [
   {
     slug: "learning-computer-science-in-the-age-of-llms",
     title: "Learning Computer Science in the Age of LLMs",
-    date: "13 January 2026",
-    author: "Yesirat Sanni",
-    categories: ["Technical", "Learnings"],
+    publishedAt: "2026-01-13",
+    visibility: "public",
+    author: identity.compactName,
+    topics: ["Technology", "Education"],
     excerpt:
-      "A reflection on studying computer science seriously in a time when LLMs make speed easy but depth easier to fake.",
+      "A reflection on studying computer science seriously in a time when LLMs make speed easy to achieve and depth easier to fake.",
     body: [
       "Studying computer science right now feels strange.",
       "Everything is moving so fast that not using LLMs can make you feel almost obsolete. New tools appear every week, people are building faster than ever, and there is this constant pressure to keep up or get left behind. As a student, it can feel like everyone else has found some secret speed boost and you are sabotaging yourself if you do not use it too.",
@@ -48,6 +46,23 @@ export const blogPosts: BlogPost[] = [
   },
 ];
 
+export function getPublishedPosts(records: readonly BlogPost[] = blogPosts) {
+  return records.filter(({ visibility }) => visibility === "public").sort(
+    (left, right) => (right.publishedAt ?? "").localeCompare(left.publishedAt ?? "") || left.slug.localeCompare(right.slug),
+  );
+}
+
+export function getLatestWriting(records: readonly BlogPost[] = blogPosts) {
+  return getPublishedPosts(records)[0] ?? null;
+}
+
 export function getBlogPostBySlug(slug: string) {
-  return blogPosts.find((post) => post.slug === slug) ?? null;
+  return getPublishedPosts().find((post) => post.slug === slug) ?? null;
+}
+
+export function formatPublicationDate(isoDate: string) {
+  return new Intl.DateTimeFormat("en-GB", {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(new Date(isoDate));
 }

@@ -3,101 +3,46 @@ import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { siteUrl } from "../../site.config.mjs";
+import { basePath, siteUrl } from "../../site.config.mjs";
+import { identity } from "@/data/identity";
+import { instrumentSerif, spaceGrotesk, yesiratEditorial } from "@/styles/fonts";
 import "./globals.css";
+import "../styles/editorial.css";
+import "../styles/interior.css";
 
 const metadataBase = new URL(siteUrl);
 
-const sora = localFont({
-  src: [
-    {
-      path: "../../public/fonts/sora-latin.woff2",
-      weight: "100 900",
-      style: "normal",
-    },
-  ],
-  variable: "--font-sora",
-  display: "swap",
-  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
-});
-
 const ibmPlexMono = localFont({
-  src: [
-    {
-      path: "../../public/fonts/ibm-plex-mono-400-latin.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/ibm-plex-mono-500-latin.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/ibm-plex-mono-600-latin.woff2",
-      weight: "600",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/ibm-plex-mono-700-latin.woff2",
-      weight: "700",
-      style: "normal",
-    },
-  ],
+  src: "../../public/fonts/ibm-plex-mono-400-latin.woff2",
+  weight: "400",
   variable: "--font-ibm-plex-mono",
   display: "swap",
+  preload: false,
   fallback: ["ui-monospace", "SFMono-Regular", "monospace"],
 });
 
 export const metadata: Metadata = {
   metadataBase,
   title: {
-    default: "Yesirat Sanni",
-    template: "%s | Yesirat Sanni",
+    default: identity.compactName,
+    template: `%s | ${identity.compactName}`,
   },
-  description:
-    "Engineering with intent. Practical systems, fast learning, and clearly documented reasoning.",
   icons: {
-    icon: "/favicon.svg",
-  },
-  openGraph: {
-    title: "Yesirat Sanni",
-    description:
-      "Engineering with intent through practical systems, applied security, research, and product thinking.",
-    url: siteUrl,
-    siteName: "Yesirat Sanni",
-    type: "website",
-    images: [
-      {
-        url: "/og-default.png",
-        width: 1200,
-        height: 630,
-        alt: "Yesirat Sanni",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Yesirat Sanni",
-    description:
-      "Building real systems with proof, restraint, and clear documentation.",
-    images: ["/og-default.png"],
+    icon: { url: `${basePath}/favicon.svg`, type: "image/svg+xml", sizes: "any" },
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  colorScheme: "dark",
-  themeColor: "#000000",
+  themeColor: "#F8F4EB",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
-      lang="en"
-      data-theme="dark"
-      className={`${sora.variable} ${ibmPlexMono.variable}`}
+      lang="en-GB"
+      className={`${ibmPlexMono.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable} ${yesiratEditorial.variable}`}
     >
       <head />
       <body>
@@ -105,7 +50,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main-content" className="site-main">
+        <main id="main-content" className="site-main" tabIndex={-1}>
           {children}
         </main>
         <SiteFooter />

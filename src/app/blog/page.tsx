@@ -1,33 +1,34 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import { BlogIndex } from "@/components/blog/BlogIndex";
-import { blogCategories, blogPosts } from "@/data/blog";
-import rssIcon from "../../../images/icons/rss-svgrepo-com.svg";
+import { pageMetadata } from "@/data/metadata";
+import Link from "next/link";
+import { InteriorHeading, InteriorPage } from "@/components/editorial/InteriorPage";
+import { WritingMeta } from "@/components/editorial/WritingMeta";
+import { getPublishedPosts } from "@/data/blog";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description:
-    "Latest writing, thoughts, and long-form notes across technical ideas, learning, life, politics, and recurring questions.",
-};
+export const metadata = pageMetadata({
+  path: "/blog/",
+  title: "Writing",
+  description: "Essays and reflections on technology, learning and the ideas I keep returning to.",
+});
 
 export default function BlogPage() {
-  return (
-    <>
-      <section className="scene-hero scene-hero--blog">
-        <div className="section-shell scene-hero__inner scene-hero__inner--blog">
-          <div className="page-icon-row">
-            <Image src={rssIcon} alt="" aria-hidden="true" className="page-icon" />
-            <p className="section-eyebrow">Blog</p>
-          </div>
-          <h1>Latest writing, thoughts, and long-form notes.</h1>
-          <p className="page-intro__lead">
-            Writing across technical ideas, learning, life, politics, and the
-            questions I keep returning to.
-          </p>
-        </div>
-      </section>
+  const posts = getPublishedPosts();
 
-      <BlogIndex posts={blogPosts} categories={blogCategories} rssIcon={rssIcon} />
-    </>
+  return (
+    <InteriorPage>
+      <InteriorHeading title="Writing" />
+      {posts.length ? (
+        <ul className="writing-index interior-section editorial-prose" role="list">
+          {posts.map((post) => (
+            <li key={post.slug}>
+              <article>
+                <h2><Link href={`/blog/${post.slug}/`}>{post.title}</Link></h2>
+                <WritingMeta publishedAt={post.publishedAt} topics={post.topics} />
+                <p>{post.excerpt}</p>
+              </article>
+            </li>
+          ))}
+        </ul>
+      ) : <p className="interior-section">There are no published articles yet.</p>}
+    </InteriorPage>
   );
 }
