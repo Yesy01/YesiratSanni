@@ -2,7 +2,7 @@ import Link from "next/link";
 import { identity } from "@/data/identity";
 import { socialChannels } from "@/data/social";
 
-export function SiteFooter() {
+export function SiteFooter({ showAnalyticsDisclosure }: { showAnalyticsDisclosure: boolean }) {
   return (
     <footer className="editorial-footer editorial-chrome">
       <div className="editorial-shell editorial-footer__inner">
@@ -18,6 +18,11 @@ export function SiteFooter() {
             <a key={label} href={href}>{label}</a>
           ))}
         </nav>
+        {showAnalyticsDisclosure && (
+          <p className="editorial-footer__privacy">
+            This site uses Cloudflare Web Analytics to measure visits and performance without cookies.
+          </p>
+        )}
       </div>
     </footer>
   );

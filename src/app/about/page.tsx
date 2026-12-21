@@ -3,6 +3,7 @@ import Link from "next/link";
 import { EditorialMedia } from "@/components/editorial/EditorialMedia";
 import { InteriorHeading, InteriorPage } from "@/components/editorial/InteriorPage";
 import { biography, experienceSummary, formerExperienceFragments, offTheClock } from "@/data/about";
+import { cvHref } from "@/data/cv";
 import { identity } from "@/data/identity";
 
 export const metadata = pageMetadata({
@@ -39,7 +40,10 @@ export default function AboutPage() {
       <section className="interior-section experience-summary" id="experience" aria-labelledby="experience-heading">
         {formerExperienceFragments.map((fragment) => <span key={fragment} id={fragment} aria-hidden="true" />)}
         <h2 id="experience-heading">Experience and education</h2>
-        <p className="editorial-prose">{experienceSummary}</p>
+        <div className="editorial-prose">
+          <p>{experienceSummary}</p>
+          <p><a href={cvHref} download>Download CV (PDF)</a></p>
+        </div>
       </section>
       <section className="interior-section editorial-prose" aria-labelledby="off-the-clock">
         <h2 id="off-the-clock">Off the clock</h2>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CaseStudyDetails } from "@/components/editorial/CaseStudyDetails";
 import { EvidenceLinks } from "@/components/editorial/EvidenceLinks";
+import { cvHref } from "@/data/cv";
 import type { WorkEntry } from "@/data/work";
 
 const statuses: Record<NonNullable<WorkEntry["status"]>, string> = {
@@ -25,6 +26,7 @@ export function WorkPreview({ entry }: { entry: WorkEntry }) {
         {entry.proofs?.length ? <EvidenceLinks proofs={entry.proofs} /> : null}
         {entry.caseStudy && <CaseStudyDetails study={entry.caseStudy} />}
         {entry.experienceHref && <Link href={entry.experienceHref}>Related experience on About</Link>}
+        {entry.cvReference && <a href={cvHref}>Related experience in my CV (PDF)</a>}
       </div>
     </article>
   );

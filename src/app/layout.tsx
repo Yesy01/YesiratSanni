@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { CloudflareAnalytics } from "@/components/layout/CloudflareAnalytics";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { basePath, siteUrl } from "../../site.config.mjs";
+import { basePath, productionSiteUrl, siteUrl } from "../../site.config.mjs";
 import { identity } from "@/data/identity";
 import { instrumentSerif, spaceGrotesk, yesiratEditorial } from "@/styles/fonts";
 import "./globals.css";
@@ -11,6 +12,9 @@ import "../styles/editorial.css";
 import "../styles/interior.css";
 
 const metadataBase = new URL(siteUrl);
+const analyticsEnabled = basePath === "" && metadataBase.origin === productionSiteUrl;
+// This site identifier is public and is sent to browsers by Cloudflare's beacon.
+const analyticsToken = "653eefb0e41042e89a074f77e3feeac8";
 
 const ibmPlexMono = localFont({
   src: "../../public/fonts/ibm-plex-mono-400-latin.woff2",
@@ -53,7 +57,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="main-content" className="site-main" tabIndex={-1}>
           {children}
         </main>
-        <SiteFooter />
+        <SiteFooter showAnalyticsDisclosure={analyticsEnabled} />
+        {analyticsEnabled && <CloudflareAnalytics origin={productionSiteUrl} token={analyticsToken} />}
       </body>
     </html>
   );

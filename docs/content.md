@@ -6,6 +6,10 @@ Content lives in TypeScript records and page components. Changes are published t
 
 The [identity record](../src/data/identity.ts) owns the public names, nickname, academic programme and philosophy. About reads its biography, experience summary and personal copy from [about.ts](../src/data/about.ts). Preserve the `experience` and `off-the-clock` fragments and route former organisation anchors to the experience summary. Keep the retired timeline, source CV and unpublished supporting materials outside the repository and build inputs. Add a CV download only after the owner approves a publication-reviewed PDF.
 
+### CV updates
+
+Keep the editable CV and working copies private. Before putting a replacement in Git, inspect visible contact details, affiliations, document metadata, link annotations, embedded files and any active actions. Use only the owner's publication-approved export. Keep the public file at `public/cv/yesirat-sanni.pdf` and use the same mount-aware URL on About and in relevant Work entries. Strip embedded files and nonpublic metadata without changing visible pages or link destinations, then verify the copy. Verify the PDF loads and downloads at both mounts. A public Git commit remains available in history, so complete this review before staging the file.
+
 The existing [project data](../src/data/projects.ts) remains authoritative for project titles, statuses, descriptions and proofs. [work.ts](../src/data/work.ts) maps the records into four editorial categories, provides contributor context and groups non-software experience. Work previews, optional case-study sections and evidence links render on the server. Stable slugs identify entries on `/projects/`. Five software projects are featured. Two additional projects appear in the native disclosure, and the internship is described separately. Historical and owner-review records are held outside the application repository.
 
 - Keep lifecycle status and contribution context separate. Use “Completed coursework” for academic projects, and reserve “Shipped” for a verified public release.

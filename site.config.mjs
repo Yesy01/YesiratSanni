@@ -11,6 +11,8 @@ export const basePath =
   pagesBasePath ??
   (isGithubActions && repository && !isUserSite ? `/${repository}` : "");
 
+export const productionSiteUrl = "https://yesiratsanni.com";
+
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (basePath ? `https://${owner?.toLowerCase() ?? "yesy01"}.github.io${basePath}` : "https://yesiratsanni.com");
+  (basePath ? `https://${owner?.toLowerCase() ?? "yesy01"}.github.io${basePath}` : productionSiteUrl);
